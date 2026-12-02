@@ -3,6 +3,7 @@ from flask import Flask, render_template
 app = Flask(__name__, static_url_path="/static")
 
 from rq3 import rq3_page_inner
+from rq7 import rq7_page_inner
 
 
 @app.route("/")
@@ -13,3 +14,7 @@ def homepage():
 @app.route("/rq3")
 def rq3_page():
     return rq3_page_inner()
+
+@app.route("/rq7")
+def rq7_page():
+    return rq7_page_inner()
