@@ -17,15 +17,14 @@ def get_db():
     host=os.getenv("MYSQL_HOST", "127.0.0.1"),
     port=int(os.getenv("MYSQL_PORT", "3306")),
     user=os.getenv("MYSQL_USER", "root"),
-    password=os.getenv("MYSQL_PASSWORD", ""),
-    database=os.getenv("MYSQL_DB", "mysql")
+    database=os.getenv("MYSQL_DB", "steamReviews")
 )
 # --- Route to view Wines table ---
-@app.route("/wines")
-def wines():
+@app.route("/")
+def home():
   conn = get_db()
   cur = conn.cursor()
-  cur.execute("SELECT * FROM Wines LIMIT 20;") # just show first 20 rows
+  cur.execute("SELECT * FROM rq6_data LIMIT 20;") # just show first 20 rows
   rows = cur.fetchall()
   columns = [desc[0] for desc in cur.description] # column names
   cur.close()
