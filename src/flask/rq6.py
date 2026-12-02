@@ -1,10 +1,3 @@
-# from flask import Flask
-# app = Flask(__name__)
-# @app.route("/")
-# def home():
-#   return "Hello, Md taukir Azam Chowdhury!"
-# if __name__ == "__main__":
-#   app.run(debug=True) # dev only
 import os
 import mysql.connector
 from dotenv import load_dotenv
@@ -20,7 +13,7 @@ def get_db():
     database=os.getenv("MYSQL_DB", "steamReviews")
 )
 # --- Route to view Wines table ---
-@app.post("/rq6")
+@app.post("/rq6_path_inner")
 def form_post():
   start = request.form["start"]
   end = request.form["end"]
@@ -33,7 +26,7 @@ def form_post():
   conn.close()
   return render_template("rq6.html", rows=rows, columns=columns)
 
-@app.get("/rq6")
+@app.get("/rq6_path_inner")
 def rq6():
   conn = get_db()
   cur = conn.cursor()
@@ -44,5 +37,5 @@ def rq6():
   conn.close()
   return render_template("rq6.html", rows=rows, columns=columns)
 
-if __name__ == "__main__":
-  app.run(debug=True)
+# if __name__ == "__main__":
+#   app.run(debug=True)
