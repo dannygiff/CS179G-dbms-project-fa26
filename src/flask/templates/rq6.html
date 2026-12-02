@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Wines Table</title>
+  <style>
+    body { font-family: sans-serif; color: #c7d5e0; margin: 20px; background: #1b2838; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #535353; padding: 6px; text-align: center; }
+    th { background: #2a475e;  }
+    td { background: #1c2e3d}
+    h1 { font-size: 60px; text-align: center; }
+    h2 { font-size: 40px; }
+    p { font-size: 24px; }
+    .main { width: 80%; background: #1e1e1e; padding-left: 80px; padding-right: 80px; padding-bottom: 20px; padding-top: 20px; margin: auto; }
+    .center {align-items: center;}
+  </style>
+</head>
+<body>
+  <h1>RQ6: What Triggers Spikes of Edited Reviews?</h1>
+  <div class="main">
+    <h2>
+      Initial Thoughts:
+    </h2>
+    <p>
+      &emsp;All steam users have the ability to edit their reviews after having initially reviewing a game. 
+      This can occur for any number of reasons, be it from failed expectations finally being met or a new update being received negatively by the user or maybe even just a spelling mistake.<br><br>
+      &emsp;Spikes in edited reviews could mean a trend of some sort going on within a given game. Counter-Strike 2 and Counter-Strike: Global Offensive (the games we are looking at) has had many major events go on within its lifetime.<br><br>
+      &emsp;Spikes in review creation also follow trends of major events as well, where a given reviewer has a push to say something about the state of the game.<br><br>
+      <strong>Hypothesis: Spikes in edited reviews follow similar trends to normal review spikes, in explicit disagreement or agreement with the events.</strong>
+    </p>
+    <h2>
+      Analysis:
+    </h2>
+    <img src="{{url_for('static',filename='images/Figure1.png')}}", width="800px">
+    <p>
+      &emsp;The figure above shows the total reviews (in blue) and the edited reviews (in red) compared to one another. Certain spikes in the total reviews do correspond to the edited reviews, but not necessarily for all spikes. The unix time is the equivalent to 2012-2026 (present day). <br><br>
+      &emsp;We can see some very significant spikes in edited review frequencies during certain times of Counter-Strike 2's (and predecessor's) lifetime.
+      We can also see a general increase in edited reviews in the more recent times as well.<br><br>
+      &emsp;Let's go look at the spikes more closely and look at the edited reviews for each one to see any patterns.
+    </p>
+    <h2>
+      Nov-Dec 2016:
+    </h2>
+    <img src="{{url_for('static',filename='images/spike1.png')}}", width="800px">
+    <p>Nominated for Steam Awards</p>
+    <p>Maybe due to the popular glove cosmetic update and renewed interest in the game for some people? Some people have choice opinions on cosmetics on non-weapon items though.</p>
+    <h2>
+      Nov-Dec 2017:
+    </h2>
+    <img src="{{url_for('static',filename='images/spike2.png')}}", width="800px">
+    <p>Changes in matchmaking and an update may have influenced some reviews. There was also a major in the near future of the timeframe which may have renewed interest in the game.</p>
+    <h2>
+      Nov-Dec 2018:
+    </h2>
+    <img src="{{url_for('static',filename='images/spike3.png')}}", width="800px">
+    <p>Counter-Strike:Global Offensive became free to play around this time and paid games gained prime membership for the game, perhaps renewing interest for older players. New gamemodes also released during this time.<br><br>
+      New gamemode Danger Zone also released in Early December, which may have contributed to the secondary smaller spike.
+    </p>
+    <h2>
+      June-July 2019:
+    </h2>
+    <img src="{{url_for('static',filename='images/spike4.png')}}", width="800px">
+    <p>20th Anniversary for Counter-Strike:Global Offensive</p>
+    <h2>
+      Nov-Dec 2019:
+    </h2>
+    <img src="{{url_for('static',filename='images/spike5.png')}}", width="800px">
+    <p>Update Operation Shattered Web released</p>
+    <h2>
+      Nov-Dec 2020:
+    </h2>
+    <img src="{{url_for('static',filename='images/spike6.png')}}", width="800px">
+    <p>Update Operation Broken Fang released</p>
+    <h2>
+      Sept-Oct 2023:
+    </h2>
+    <img src="{{url_for('static',filename='images/spike7.png')}}", width="800px">
+    <p>Release of Counter-Strike 2 and a lot of changes that players viewed negatively (mechanics changes, ui changes, graphics ...) </p>
+    <form method="post" action="/rq6">
+      <p>Start Unix Time: <input name="start" required></p>
+      <p>End Unix Time: <input name="end" required></p>
+      <button type="submit">Get Random Edited Reviews</button>
+    </form>
+    <div class="center">
+      <table style="width:100%">
+        <thead>
+          <tr>
+            {% for col in columns %}
+            <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            {% for val in row %}
+            <td>{{ val }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
