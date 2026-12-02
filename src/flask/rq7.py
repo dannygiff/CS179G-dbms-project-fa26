@@ -1,22 +1,18 @@
-import os
-from flask import Flask
 import mysql.connector
-from dotenv import load_dotenv
 
-load_dotenv()
-app = Flask(__name__)
+from flask import render_template
 
-def get_db():
-    return mysql.connector.connect(
-        host=os.getenv("MYSQL_HOST", "127.0.0.1"),
-        port=int(os.getenv("MYSQL_PORT", 3306)),
-        user=os.getenv("MYSQL_USER", "root"),
-        password=os.getenv("MYSQL_PASSWORD", ""),
-        database=os.getenv("MYSQL_DB", "steamReviews")
+
+def rq7_page_inner():
+    conn = mysql.connector.connect(
+        host="127.0.0.1", user="root", database="steamReviews"
     )
 
-def rq7_inner():
-    conn = get_db()
-    cur = conn.cursor()
-    cur.execute("SELECT * FROM rq7_cpu_data")
-    cpu_data = cur.fetchall()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM rq7_cpu_data ORDER BY count DESC LIMIT 20")
+    cpu_data = cursor.fetchall()
+    cursor.execute("SELECT * FROM rq7_gpu_data ORDER BY count DESC LIMIT 20")
+    gpu_data = cursor.fetchall()
+    conn.close()
+
+    return render_template("rq7.html", cpu_table=cpu_data, gpu_table=gpu_data)

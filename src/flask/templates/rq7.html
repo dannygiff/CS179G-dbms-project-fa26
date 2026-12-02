@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}Research Question 7{% endblock %}
+
+{% block main_heading %}: Research Question 7{% endblock %}
+
+{% block content %}
+<h2 id="question">
+    Is there a relationship between a reviewer's hardware and whether they recommend the game?
+</h2>
+
+<h3>Data</h3>
+
+<p>
+    Below are the 20 most common CPUs and GPUs among reviews that include hardware information.
+</p>
+
+<h4>Most Common CPUs</h4>
+<table>
+    <thead>
+        <tr>
+            <th>CPU</th>
+            <th>Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in cpu_table %}
+        <tr>
+            <td>{{row[0]}}</td>
+            <td>{{row[1]}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>Most Common GPUs</h4>
+<table>
+    <thead>
+        <tr>
+            <th>GPU</th>
+            <th>Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in gpu_table %}
+        <tr>
+            <td>{{row[0]}}</td>
+            <td>{{row[1]}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
