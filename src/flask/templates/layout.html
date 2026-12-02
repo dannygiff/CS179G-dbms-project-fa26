@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+
+<head>
+    {% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>{% block title %}{% endblock %} - CS179G Project Group 3</title>
+    {% endblock %}
+</head>
+
+<body>
+    <h1 id="header">CS179G Project Group 3{% block main_heading %}{% endblock %}</h1>
+    <div class="row">
+        <div class="column left">
+            <div id="content">{% block content %}{% endblock %}</div>
+        </div>
+        <div class="column right">
+            <h3>Project Details</h3>
+            <a href="{{ url_for('homepage') }}">Homepage</a>
+            <p>Topics</p>
+            <h3>Research Questions</h3>
+            <p>Research Question 1</p>
+            <p>Research Question 2</p>
+            <a href="{{ url_for('rq3_page') }}">Research Question 3</a>
+            <p>Research Question 4</p>
+            <p>Research Question 5</p>
+            <p>Research Question 6</p>
+            <p>Research Question 7</p>
+            <p>Research Question 8</p>
+            <p>Research Question 9</p>
+            <p>Research Question 10</p>
+        </div>
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

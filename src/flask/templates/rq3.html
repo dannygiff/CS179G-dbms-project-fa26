@@ -1,0 +1,145 @@
+{% extends "layout.html" %}
+
+{% block title %}Research Question 3{% endblock %}
+
+{% block main_heading %}: Research Question 3{% endblock %}
+
+{% block content %}
+<h2 id="question">
+    Is there a relationship between the topic of a review and post-review playtime?
+</h2>
+
+<h4 id="hypothesis">
+    Hypothesis: Reviews that are categorized into topics discussing negative aspects of the game will have lower
+    post-review playtime.
+</h4>
+
+<h3>
+    Data
+</h3>
+
+<p>
+    The data that can help us answer this question is the playtime data of each review, grouped by topic. So we group by
+    topic, then take the average on the playtime metrics within each topic. Since some topics have significantly higher
+    average playtime, it's also interesting to know the average relative point during their playtime that a player left
+    their review, again grouped by topic. That data is presented below, sorted by that average relative point.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Topic Name</th>
+            <th>Count</th>
+            <th>Avg Total Playtime</th>
+            <th>Avg Playtime Before Review</th>
+            <th>Avg Playtime After Review</th>
+            <th>Avg % Playtime Before Review</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in table %}
+        <tr>
+            <td>{{row[0]}}</td>
+            <td>{{row[1]}}</td>
+            <td>{{row[2]}}</td>
+            <td>{{row[3]}}</td>
+            <td>{{row[4]}}</td>
+            <td>{{row[5]}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>
+    It’s also worth mentioning that the average review timing when not grouped by topic
+    is 0.5584147023554804, so on average, people left reviews a little past the halfway point of
+    their current total playtime for the game.
+</p>
+<p>
+    As you can see, the reviews that specifically mention more negative
+    aspects of the game tend to happen later into their total playtime.
+    Specifically, reviews that were clustered into the &quot;anticheat&quot;, &quot;bugs&quot;,
+    &quot;valorant better&quot;, &quot;lovehate&quot; topics tended to continue playing for less
+    time than other reviews. This all makes sense, really, because reviews
+    about negative aspects of the game indicate some friction with the game,
+    so it makes sense that a reviewer that mentions negative aspects by name
+    would be more likely to stop sooner than reviewers that praise the
+    game.
+</p>
+<p>
+    On the other hand, a surprising topic whose reviews tended to land
+    earlier in their total playtime compared to the average was the
+    &quot;numbers&quot; / &quot;ratings&quot; topic, topic 3. It could be that most of the
+    leet-speak is used when speaking positively about the game, since
+    negativity would want to be more explicative / critical instead of
+    funny. It could also be that the numerical ratings just tend to be
+    pretty positive, while the critical reviews tend to be less
+    structured.
+</p>
+<p>
+    If you look at the results sorted by the average playtime after
+    submitting the review, the &quot;surf + bhop&quot; (custom modes) topic is the
+    lowest, followed by the &quot;valorant&quot; topic. The reason for the difference
+    is that the average total playtime is also significantly lower in these
+    topics. For the &quot;valorant&quot; topic reviews, this could be because they
+    were likely playing Valorant as well, so CS2 probably had more
+    competition for their time than other reviewers. For the custom modes
+    topic, it could be because the discussed custom modes are shorter, which
+    could result in overall lower playtimes for the players that prefer
+    those modes.
+</p>
+<p>
+    This bias due to total playtime, and the custom modes topic strangely
+    defying the initial hypothesis is what prompted me to check the ratio of
+    playtime before to total playtime, as I realized that the question of
+    relative to how long they’ve been playing is also an interesting angle
+    to analyze from.
+</p>
+<p>
+    Besides just the averages, I also analysed the distribution in each
+    topic for the &quot;review timing&quot; attribute, to get more information than
+    just the average. For most topics, there were more reviews where the
+    review was posted in the lower percentage of their playtime, though
+    there was often a spike when getting close to 1, meaning the review was
+    posted at the end of their playtime. But for topics 6, 12, 17, 19, and
+    20, there is the reverse trend, or at least a flat trend before the
+    ending spike. Here are the graphs for topic 0 as a baseline, and topic
+    19 as an example of the reverse trend. Every topic has some interesting
+    details about this distribution graph, but I’ll only talk about a
+    few.
+</p>
+<p>
+    <img role="img" aria-label="image" src="/static/rq3/topic0_review_timings.png" style="width:49%" alt="image" />
+    <img role="img" aria-label="image" src="/static/rq3/topic19_review_timings.png" style="width:49%" alt="image" />
+</p>
+<p>
+    Since topics 6, 12, 17, 19, and 20, the topics with the reverse /
+    flat trend, are labelled for reviews mentioning &quot;gambling&quot;, &quot;valorant&quot;,
+    &quot;fix bugs&quot;, &quot;anti-cheat complaints&quot;, and &quot;love-hate&quot; respectively, that
+    gives another strong indication that reviews mentioning these negative
+    aspects of the game are in fact likely choosing to quit around the time
+    that they leave the review.
+</p>
+<p>
+    The spike seen near 1 for many topics likely indicates that people
+    often feel like leaving a review right before they quit. There are some
+    topics where this spike is a lot less noticeable, though, like topic 1,
+    which is the &quot;russians&quot; topic, which is interesting and seems to imply
+    that that pattern of wanting to leave a review right before quitting the
+    game does not apply to that topic of review.
+</p>
+<p>
+    <img role="img" aria-label="image" src="/static/rq3/topic1_review_timings.png"
+        style="width:45%; display:block; margin-left: auto; margin-right: auto;" alt="image" />
+</p>
+<p>
+    Altogether, it does seem to be that there is a relationship between
+    the topic of a review and the post-review playtime. Specifically,
+    reviews mentioning specific negative aspects of the game are more likely
+    to also have lower post-review playtime. With our hypothesis being
+    specifically about playtime after, I’d say that the relation is weaker
+    since topic 15, aboht custom modes, is the lowest and isn’t really about
+    the negatives of the game. But for the modified measure of ratio of
+    playtime before or after, the hypothesis seems to be mostly correct.
+</p>
+{% endblock %}
