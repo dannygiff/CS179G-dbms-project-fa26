@@ -11,7 +11,6 @@ from rq7 import rq7_page_inner
 def homepage():
     return render_template("homepage.html")
 
-
 @app.route("/rq3")
 def rq3_page():
     return rq3_page_inner()
