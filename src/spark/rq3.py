@@ -1,4 +1,3 @@
-import mysql.connector
 from pyspark.sql import functions as F
 
 # use when standalone
