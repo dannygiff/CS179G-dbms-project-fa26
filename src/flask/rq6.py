@@ -13,7 +13,7 @@ def get_db():
     database=os.getenv("MYSQL_DB", "steamReviews")
 )
 # --- Route to view Wines table ---
-@app.post("/rq6_path_inner")
+@app.post("/rq6")
 def form_post():
   start = request.form["start"]
   end = request.form["end"]
@@ -26,8 +26,8 @@ def form_post():
   conn.close()
   return render_template("rq6.html", rows=rows, columns=columns)
 
-@app.get("/rq6_path_inner")
-def rq6():
+@app.get("/rq6")
+def rq6_page_inner():
   conn = get_db()
   cur = conn.cursor()
   cur.execute("SELECT * FROM rq6_data WHERE timestamp_updated BETWEEN 1000000000 AND 1600000000 ORDER BY RAND() LIMIT 20;") # just show first 20 rows
