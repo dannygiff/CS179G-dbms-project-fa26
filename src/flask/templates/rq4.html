@@ -1,0 +1,144 @@
+{% extends "layout.html" %}
+
+{% block title %}Research Question 4{% endblock %}
+
+{% block main_heading %}: Research Question 4{% endblock %}
+
+{% block content %}
+<h2 id="question">
+    Which BERTopic clusters generate the strongest community agreement?
+</h2>
+
+<h4 id="hypothesis">
+    Hypothesis: Meme topics, such as topics 3 and 4, are the most likely topics to attract community engagement because
+    they are short, unserious, and sometimes relatable.
+</h4>
+
+<h3>
+    Data
+</h3>
+
+<form action="rq4">
+    <label for="sort">View sorted by:</label>
+    <select name="sort" id="sort-select">
+        <option value="none">None</option>
+        <option value="votes_up">Average Votes Up</option>
+        <option value="voted_up">Average Voted Up</option>
+        <option value="votes_funny">Average Votes Funny</option>
+        <option value="weighted_vote_score">Average Weighted Vote Score</option>
+    </select>
+    <input type="submit" value="Sort and Select">
+</form>
+<br>
+
+<table>
+    <thead>
+        <tr>
+            {% for col_title in col_titles %}
+            <th>{{ col_title }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in table %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            {% for item in row[1:] %}
+            <td>{{ "{0:0.4}".format(item) }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>
+    total reviews: 1787844
+    <br>
+    reviews recommending: 1572478 (87.95%)
+    <br>
+    funny reviews: 209189 (11.70%)
+    <br>
+    liked reviews: 537328 (30.05%)
+    <br>
+    helpful (w_v_s >50%) reviews: 488508 (27.32%)
+    <br>
+    reviews with engagement: 766695 (42.88%)
+</p>
+
+<h3>
+    Analysis
+</h3>
+
+<p>
+    There were 80 reviews that supposedly had 4 billion funny votes, ranging from 4,294,967,289 to 4,294,967,295, so
+    within a pretty small range, with the upper bound and most common value being exactly 2^32 - 1. The highest
+    votes_funny value excluding these is 22275. Steam's API says that votes_funny should be uint32, so my best guess is
+    that at some point these reviews somehow had funny votes removed and wrapping subtraction casused them to become
+    ridiculously high. Or the API exposes uint32, but internally they're something else. The content of these reviews
+    was pretty normal, falling mostly into positive topics. Altogether, I think that the funny vote count is mistaken
+    for these reviews and can't quite figure out why. They have been excluded from the data and analysis.
+</p>
+<p>
+    Also, there are just so many reviews with absolutely no engagement. If any reviews were 0 upvotes, 0 funny votes,
+    and 0.5 weighted score, we will ignore them as they simply haven't really been seen by anybody and including them
+    dilutes the useful data. Even with them removed, the engagement is still so unbalanced that it looks like a step
+    function:
+</p>
+<p>
+    <img src="/static/rq4/voted_up_distribution_chart.png"
+        style="width:45%; display:block; margin-left: auto; margin-right: auto;" alt="image" />
+</p>
+
+<h4>Average review upvote count</h4>
+
+<p>
+    In regards to which clusters have the highest average upvote count, it's the "AWP", "chickens", "gambling", and
+    "spoiler/formatting" topic. This somewhat matches our hypothesis, as it's fair to say that "chickens" is a meme
+    category, though not one we explicitly listed. But most of the other categories seem to be upvoted because people
+    are commisserating over the game. "AWP" reviews could be complaining about how the AWP is overpowered, "gambling"
+    reviews tend to be about people being annoyed by the gambling systems. So rather than meme reviews having the
+    highest community engagement, it seems the reviews with mild complaints about the game are the ones most frequently
+    liked by the community.
+</p>
+<p>
+    The "gg ez" topic has the lowest average number of votes up, which makes sense because there's not much reason to
+    like a review that's really just someone bragging.
+</p>
+
+<h4>Average review funny votes count</h4>
+
+<p>
+    The general pattern for which topics received more upvotes played out much the same in the funny votes. That the
+    votes, whether funny or normal, seem to be distributed the same, could indicate that they are used somewhat
+    interchangeably, and both indicate general engagement with the reviews in that category rather than a specific
+    meaning. Notably, the "russian" topic is supposedly the funniest topic, which could be because the topic is in
+    itself a form of in-joke.
+</p>
+
+<h4>Recommended Percentage</h4>
+
+<p>
+    The voted_up attribute means that the reviewer recommends the game. The categories focusing on the anticheat, bugs,
+    hackers, game updates, and comparisons to valorant, are all much more likely to not recommend the game than the
+    average. The average recommendation rate that we calculated is 88%, but those categories are all hovering
+    significantly lower than that.
+</p>
+<p>
+    The anticheat seems to be the single thing that is most likely to result in not
+    recommending the game, as reviews that fall into that topic only recommend the game around 52% of the time. Updates,
+    hackers, and bug complaints are a bit higher, at around 57%.
+    Funnily enough, the meme reviews (Topics 3, 16, -1, and 10) were generally the ones with the highest recommendation
+    ratio, generally above 90%. So, compared to our hypothesis, it seeems that the more accurate statement would be that
+    the meme reviews are the most likely to recommend the game, rather than generate community engagement.
+</p>
+
+<h4>Average Weighted Vote Score</h4>
+
+<p>
+    It semes that for the most part, every topic is roughly the same in this attribute, being a bit over 50%. That is
+    mildly surprising, as we initially thought that meme reviews would generally be considered less helpful. There does
+    seem to be a slight inconsistent trend that more critical review topics tend to be marked as more helpful, but
+    there's too many exceptions and too little difference between the topics to make that claim.
+</p>
+
+{% endblock %}
