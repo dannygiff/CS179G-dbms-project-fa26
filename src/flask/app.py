@@ -2,6 +2,7 @@ from flask import Flask, render_template
 
 app = Flask(__name__, static_url_path="/static")
 
+from rq1 import rq1_page_inner
 from rq3 import rq3_page_inner
 from rq7 import rq7_page_inner
 
@@ -10,6 +11,9 @@ from rq7 import rq7_page_inner
 def homepage():
     return render_template("homepage.html")
 
+@app.route("/rq1")
+def rq1_page():
+    return rq1_page_inner()
 
 @app.route("/rq3")
 def rq3_page():
