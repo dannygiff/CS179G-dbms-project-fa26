@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% block title %}Research Question 7{% endblock %}
+
+{% block main_heading %}: Research Question 7{% endblock %}
+
+{% block content %}
+<h2 id="question">
+    Is there a relationship between a reviewer's hardware and whether they recommend the game?
+</h2>
+
+<h4 id="hypothesis">
+    Hypothesis: Reviewers with more advanced hardware are more likely to recommend the game because they are more "bought-in" to the video game hobby.
+</h4>
+
+<h3>Data</h3>
+
+<p>
+    Below are the 20 most common CPUs and GPUs among reviews that include hardware information.
+</p>
+
+<h4>Most Common CPUs</h4>
+<table>
+    <thead>
+        <tr>
+            <th>CPU</th>
+            <th>Count</th>
+            <th>Positive Recs</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in cpu_table %}
+        <tr>
+            <td>{{row[0]}}</td>
+            <td>{{row[1]}}</td>
+            <td>{{row[2]}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>Most Common GPUs</h4>
+<table>
+    <thead>
+        <tr>
+            <th>GPU</th>
+            <th>Count</th>
+            <th>Positive Recs</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in gpu_table %}
+        <tr>
+            <td>{{row[0]}}</td>
+            <td>{{row[1]}}</td>
+            <td>{{row[2]}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h4 id="Analysis">
+    Analysis
+</h4>
+<p>
+    The greatest caveat to this analysis is exemplified above. Namely, the most popular hardware group represents a miniscule fraction of the total review set (less than 0.1%).
+    This is due to Valve only collecting hardware data for reviewers that opt-in, not as a baseline. 
+    This means that any conclusions we derive from this analysis can apply to the whole review set only through extrapolation and it's accompanying assumptions.
+    <br>
+    Despite this, we can observe that the upvote ratio exceeds 55 percent for the top 20 CPU and GPU configurations.
+</p>
+<h4>
+    Next steps:
+</h4>
+<p>
+    The next step in the plan is to calculate and plot the ratio of positive recommendations for the most popular hardware components.
+    Later, we will combine hardware components into 4 vendor categories: AMD, NVIDIA, Apple, and other. This is to investigate how these recommendations change when grouped into these categories.
+</p>
+{% endblock %}

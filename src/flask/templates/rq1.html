@@ -1,0 +1,137 @@
+{% extends "layout.html" %}
+
+{% block title %}Research Question 1{% endblock %}
+
+{% block main_heading %}: Research Question 1{% endblock %}
+
+{% block content %}
+
+<h2 id="question">
+  How do review topics and recommendation sentiment shift immediately before and after major updates?
+</h2>
+
+<h4 id="hypothesis">
+  Hypothesis: Major updates to the game (such as the 2018 free-to-play update and the transition to CS2) will cause sharp drops in recommendation plarity and shift the topics towards negative sentiments, while smaller patches will produce much smaller results.
+</h4>
+
+<h3>Data</h3>
+<p>We compare a 14-day window immediately before and after each update (both major and minor).</p>
+
+<h4>Before vs After summary</h4>
+<table>
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Update</th>
+            <th>Date</th>
+            <th>Before Count</th>
+            <th>After Count</th>
+            <th>Before % positive</th>
+            <th>After % positive</th>
+            <th>% shift</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in summary_table %}
+        <tr>
+            <td>{{row[3]}}</td>
+            <td>{{row[1]}}</td>
+            <td>{{row[2]}}</td>
+            <td>{{"{:,}".format(row[4])}}</td>
+            <td>{{"{:,}".format(row[5])}}</td>
+            <td>{{"%.2f%%"|format(row[6])}}</td>
+            <td>{{"%.2f%%"|format(row[7])}}</td>
+            <td>{{"%+.2f"|format(row[8])}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div id="recommendation-barplot" style="width: 100%; height: 400px; margin: 16px 0;"></div>
+
+<h4>Topic Shifts by Update</h4>
+<form action="{{url_for('rq1_page')}}" method="get">
+    <label for="update-select">Select Update:</label>
+    <select name="update" id="update-select">
+        {% for row in summary_table %}
+        <option value="{{row[0]}}" {% if row[0] == selected_update %}selected{% endif %}>
+            [{{row[3]}}] {{row[1]}} ({{row[2]}})
+        </option>
+        {% endfor %}
+    </select>
+    <input type="submit" value="View">
+</form>
+
+<div id="topic-chart" style="width: 100%; height: 400px; margin: 16px 0;""></div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Topic Name</th>
+            <th>Before Prevalance</th>
+            <th>After Prevalance</th>
+            <th>Prevalance shift</th>
+            <th>Before % positive</th>
+            <th>After % positive</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in topic_table %}
+        <tr>
+            <td>{{row[0]}}</td>
+            <td>{{"%.2f%%"|format(row[1])}}</td>
+            <td>{{"%.2f%%"|format(row[2])}}</td>
+            <td>{{"%+.2f"|format(row[3])}}</td>
+            <td>{{"%.2f%%"|format(row[4])}}</td>
+            <td>{{"%.2f%%"|format(row[5])}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Analysis</h3>
+<p>
+  Across the +- 14 day windows, the most dramatic shifts in player sentiment occur exlusively after major structural overhauls rather than smaller, routine content updates.
+  CS:GO going free-to-play and releasing Danger Zone produced the steepest drop in the dataset, falling from roughly 90% to 49% recommended. The CS2 Official Launch shows the second-to-largest
+  drop, going from around 89% to 66%. Both releases fundamentally altered both how players accessed or played the game, as well as the player base in general. Going to a free-to-play model
+  specifically intensified problems such as cheaters and smurfs, and replacing CS:GO with an entire new engine initially went pretty roughly, as CS2 had some polish and performance issues, as well as missing classic community-made gamemodes such as surf.
+  <br><br>
+  Not all major updates behave the same way, though, and the direction of the shift reflects whether and update disrupts or resores player expectations. Controversial balance changes seem to create
+  moderate, contianed dips. The Winter 2015 Update that introduced the R8 revolver dropped recomnmendation rates from roughly 91% to 83%, which shows a clear negative backlash likely due to the R8 revolver being unbalanced on release.
+  Yet, this is still far smaller than the 23-41 percentage point drops seen in the previously discussed updates.<br><br>
+  Restorative patches can reverese negative momentum. CS2 Call to Arms is the only update in the set where post-update sentiment <i>improves</i>, rising from around 81% to 84%. Because it arrived during a lower
+  post-launch baseline and reintroduced some older content (Arms Race) alongside a bunch of smaller fixes, players seemingly responded positively.
+  <br><br>
+  Comparing these patch windows we can see that generally the more "major" updates provide a far more noticeable shift. A few of these updates had next to no sentiment shift, although they still had some changes within the actual topics being discussed.
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+  const data = {{ chart_data | tojson }};
+  const plotStyle = {
+    paper_bgcolor: "#171a21",
+    plot_bgcolor: "#1b2838",
+    font: { color: "#DEFCFF", family: "Verdana, sans-serif", size:11}
+  }
+
+  console.log(data);
+  Plotly.newPlot("recommendation-barplot", [{ x: data.labels, y:data.before_upvote_percent, name: "Before", type:"bar"},{ x: data.labels, y:data.after_upvote_percent, name:"After", type:"bar"}],{
+    ...plotStyle,
+    title: { text: "Recommendation Rate before vs after update"},
+    barmode: "group",
+    yaxis: { title: "% Recommended", range: [0, 100]},
+    xaxis: {tickangle: 0, automargin:true, categoryorder: "total ascending"},
+    margins: {l:55, r:55, t:50, b:90}
+  }, { responsive: true, });
+
+  Plotly.newPlot("topic-chart", [{ x:data.topic_shifts, y:data.topic_names, type:"bar", orientation:"h"}], {
+    ...plotStyle,
+    title: { text: `Top Topic Prevalance Shifts: ${data.selected_label}`},
+    margin: {l:55, r:55, t:50, b:90},
+    xaxis: { title: "Prevalance Change (by percentage points)", zerolinecolor: "#DEFCFF"},
+    yaxis: { automargin: true}
+  }, { responsive: true })
+</script>
+{% endblock %}

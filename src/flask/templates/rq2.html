@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+
+{% block title %}Research Question 2{% endblock %}
+
+{% block main_heading %}: Research Question 2{% endblock %}
+
+{% block content %}
+<h2 id="question">
+    How does the distribution of review topics, complaints, and sentiment change across various player tenure brackets?
+</h2>
+
+<h4 id="hypothesis">
+    Hypothesis: reviewers that played the game for longer before leaving a review are more likely to leave a review in
+    the
+    negative topics.
+</h4>
+
+<h3>
+    Data
+</h3>
+
+<p>
+    For this question, we want to group reviewers by the playtime they had at the point of their review.
+    It was easier to make a table where you group by the topic and count reviewers in each playtime group, so that's
+    what I did. The playtime groups we chose to analyze were &lt;50hrs, &lt;200hrs, &lt;2000hrs, and &lt;20000hrs.
+    Each group is mutually exclusive, so &lt;200hrs is also &gt;50hrs. We also want to know the overall percentage of
+    reviewers in each playtime bracket.
+
+    Here's the resulting data:
+</p>
+
+<form action="rq2">
+    <label for="sort">Sort by:</label>
+    <select name="sort" id="sort-select">
+        <option value="count0">&lt;50hrs</option>
+        <option value="count1">&lt;200hrs</option>
+        <option value="count2">&lt;2000hrs</option>
+        <option value="count3">&lt;20000hrs</option>
+        <option value="totalcount">Total Count</option>
+        <option value="percent0">&#37;&lt;50hrs</option>
+        <option value="percent1">&#37;&lt;200hrs</option>
+        <option value="percent2">&#37;&lt;2000hrs</option>
+        <option value="percent3">&#37;&lt;20000hrs</option>
+    </select>
+    <input type="submit" value="Sort">
+</form>
+<br>
+<table>
+    <thead>
+        <tr>
+            <th>Topic Name</th>
+            <th>&lt;50hrs</th>
+            <th>&lt;200hrs</th>
+            <th>&lt;2000hrs</th>
+            <th>&lt;20000hrs</th>
+            <th>Total Count</th>
+            <th>&#37; &lt;50hrs</th>
+            <th>&#37; &lt;200hrs</th>
+            <th>&#37; &lt;2000hrs</th>
+            <th>&#37; &lt;20000hrs</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in table %}
+        <tr>
+            <td>{{row[0]}}</td>
+            <td>{{row[1]}}</td>
+            <td>{{row[2]}}</td>
+            <td>{{row[3]}}</td>
+            <td>{{row[4]}}</td>
+            <td>{{row[5]}}</td>
+            <td>{{"{0:0.2%}".format(row[6])}}</td>
+            <td>{{"{0:0.2%}".format(row[7])}}</td>
+            <td>{{"{0:0.2%}".format(row[8])}}</td>
+            <td>{{"{0:0.2%}".format(row[9])}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>
+    Total number of players with less than 50 hours of playtime: {{ totals[0] }},
+    ({{"{0:0.2%}".format(percents[0])}})
+</p>
+<p>
+    Total number of players with 50 to 200 hours of playtime: {{ totals[1] }},
+    ({{"{0:0.2%}".format(percents[1])}})
+</p>
+<p>
+    Total number of players with 200 to 2000 hours of playtime: {{ totals[2] }},
+    ({{"{0:0.2%}".format(percents[2])}})
+</p>
+<p>
+    Total number of players with 2000 to 20000 hours of playtime: {{ totals[3] }},
+    ({{"{0:0.2%}".format(percents[3])}})
+</p>
+
+<h3>
+    Analysis
+</h3>
+
+<p>
+    The most overrepresented topics for reviewers with more than 2000 hours of playtime are bugs (2.67x), anticheat
+    issues (2.11x), gambling (2x), and abusive relationsips with the game (1.84x). This supports the hypothesis that
+    reviewers who have played the game longer are more likely to leave negative reviews.
+</p>
+<p>
+    The most overrepresented topics for reviewers with less than 50 hours of playtime are surf (1.71x), sound
+    onomatopoeias / jokes (1.34x), shooter / aim (1.22x), and the AWP (a specifically powerful weapon) (1.21x).
+    The reasoning for these is less obvious. One explanation for why the shooter / aim topic is overrepresented could be
+    because reviewers would often describe the kind of game that it is, and they tend to not play the game more than
+    they need to to write their reviews. A reason surf could be overrepresented could be because it's a shorter game
+    mode,
+    and the people that enjoy it enough to mention in their reviews are likely to just play less.
+</p>
+
+<h3>
+    Visualizing Topic Tenure composition
+</h3>
+<p>
+    Here's a graph that could help visualize the relative composition of player tenures per topic.
+</p>
+<p>
+    <img role="img" aria-label="image" src="/static/rq2/playtime_groups_by_topic.png" style="width:90%"
+        alt="stacked bar chart of playtime groups by topic" />
+</p>
+{% endblock %}
