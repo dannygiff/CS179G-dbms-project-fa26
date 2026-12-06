@@ -23,23 +23,27 @@ def rq4_page_inner():
     ]
 
     match sort:
-        case None | "none":
+        case "votes_up":
+            col_titles = [col_titles[0], col_titles[1], col_titles[2]]
+            select_str = "topic_name, avg_votes_up, stddev_votes_up"
+            order_str = " ORDER BY avg_votes_up"
+        case "voted_up":
+            col_titles = [col_titles[0], col_titles[3], col_titles[4]]
+            select_str = "topic_name, avg_voted_up, stddev_voted_up"
+            order_str = " ORDER BY avg_voted_up"
+        case "votes_funny":
+            col_titles = [col_titles[0], col_titles[5], col_titles[6]]
+            select_str = "topic_name, avg_votes_funny, stddev_votes_funny"
+            order_str = " ORDER BY avg_votes_funny"
+        case "weighted_vote_score":
+            col_titles = [col_titles[0], col_titles[7], col_titles[8]]
+            select_str = (
+                "topic_name, avg_weighted_vote_score, stddev_weighted_vote_score"
+            )
+            order_str = " ORDER BY avg_weighted_vote_score"
+        case _:
             select_str = "*"
             order_str = ""
-        case x:
-            if x == "votes_up":
-                i = 1
-            elif x == "voted_up":
-                i = 3
-            elif x == "votes_funny":
-                i = 5
-            elif x == "weighted_vote_score":
-                i = 7
-            else:
-                i = 8
-            col_titles = [col_titles[0], col_titles[i], col_titles[i + 1]]
-            select_str = f"topic_name, avg_{x}, stddev_{x}"
-            order_str = f" ORDER BY avg_{x}"
 
     cursor = conn.cursor()
     cursor.execute(f"SELECT {select_str} FROM rq4_data{order_str}")

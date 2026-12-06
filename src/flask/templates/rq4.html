@@ -73,7 +73,7 @@
     There were 80 reviews that supposedly had 4 billion funny votes, ranging from 4,294,967,289 to 4,294,967,295, so
     within a pretty small range, with the upper bound and most common value being exactly 2^32 - 1. The highest
     votes_funny value excluding these is 22275. Steam's API says that votes_funny should be uint32, so my best guess is
-    that at some point these reviews somehow had funny votes removed and wrapping subtraction casused them to become
+    that at some point these reviews somehow had funny votes removed and wrapping subtraction caused them to become
     ridiculously high. Or the API exposes uint32, but internally they're something else. The content of these reviews
     was pretty normal, falling mostly into positive topics. Altogether, I think that the funny vote count is mistaken
     for these reviews and can't quite figure out why. They have been excluded from the data and analysis.
@@ -95,7 +95,7 @@
     In regards to which clusters have the highest average upvote count, it's the "AWP", "chickens", "gambling", and
     "spoiler/formatting" topic. This somewhat matches our hypothesis, as it's fair to say that "chickens" is a meme
     category, though not one we explicitly listed. But most of the other categories seem to be upvoted because people
-    are commisserating over the game. "AWP" reviews could be complaining about how the AWP is overpowered, "gambling"
+    are commiserating over the game. "AWP" reviews could be complaining about how the AWP is overpowered, "gambling"
     reviews tend to be about people being annoyed by the gambling systems. So rather than meme reviews having the
     highest community engagement, it seems the reviews with mild complaints about the game are the ones most frequently
     liked by the community.
